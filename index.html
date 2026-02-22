@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ODA ICT Academy | Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="progress-container"><div id="progressBar"></div></div>
+<div class="progress-text">Progress: <span id="progressPercent">0</span>%</div>
+
+<header>
+    <img src="g.jpeg" alt="Logo" class="school-logo">
+    <h1>ODA ICT ACADEMY</h1>
+    <p>student: Khalid A.R | 0970253267</p>
+</header>
+
+<nav id="mainNav" style="display: none;">
+    <a onclick="show('home')">HOME</a>
+    <a onclick="show('lessons')">LESSONS</a>
+    <a onclick="show('quiz')">20-Q EXAM</a>
+    <a onclick="show('qa')">AI TUTOR</a>
+</nav>
+
+<div class="container">
+    <div id="globalNotice"></div>
+
+    <div id="loginWall" class="section active">
+        <h2 style="text-align: center;">Student Login</h2>
+        <input type="text" id="regName" placeholder="Full Name">
+        <input type="text" id="regID" placeholder="Student ID (ODA/XXX)">
+        <button class="btn-main" onclick="handleLogin()">Enter Portal</button>
+    </div>
+
+    <div id="home" class="section">
+        <h3>Welcome, <span id="userDisp"></span></h3>
+        <div class="card">
+            <p><strong>Status:</strong> ODA Student</p>
+            <p>Complete the curriculum and the 20-question exam to receive your ICT certificate.</p>
+        </div>
+        <button class="btn-gold" onclick="toggleAudio()">🔊 Listen to Page</button>
+    </div>
+
+    <div id="lessons" class="section">
+        <h2>Video Curriculum</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <video controls onplay="updateProgress('v1')"><source src="video1.mp4"></video>
+                <div class="video-info"><h4>1. Web Intro</h4></div>
+            </div>
+            <div class="video-card">
+                <video controls onplay="updateProgress('v2')"><source src="video2.mp4"></video>
+                <div class="video-info"><h4>2. HTML/CSS</h4></div>
+            </div>
+            <div class="video-card">
+                <video controls onplay="updateProgress('v3')"><source src="video3.mp4"></video>
+                <div class="video-info"><h4>3. JavaScript</h4></div>
+            </div>
+        </div>
+        <a href="book.pdf" download onclick="updateProgress('book')" class="btn-main" style="text-decoration:none; display:block; text-align:center; margin-top:20px;">📘 Download ICT Book</a>
+    </div>
+
+    <div id="quiz" class="section">
+        <div id="timer" style="color:red; font-weight:bold; text-align:right; font-size:1.2rem;">30:00</div>
+        <h2>Final Exam (20 Questions)</h2>
+        <div id="quizContainer"></div>
+        <button class="btn-gold" onclick="checkQuiz()" id="submitExamBtn">Submit Exam</button>
+        
+        <div id="certificate">
+            <div class="cert-box">
+                <h1 style="color:#003366;">CERTIFICATE</h1>
+                <p>Awarded to:</p>
+                <h2 id="certName"></h2>
+                <p id="certDate"></p>
+                <button class="btn-main" id="emailReportBtn" style="background:#d44638;">📧 Submit Result to Manager</button>
+                <p style="margin-top:20px;"><em>Khalid A.Baraya, Manager</em></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="qa" class="section">
+        <h2>ICT AI Tutor</h2>
+        <div id="chatBox"></div>
+        <div style="display:flex; gap:5px;">
+            <input type="text" id="chatInput" placeholder="Ask AI...">
+            <button class="btn-main" style="width:80px;" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <div id="managerPortal" class="section">
+        <h2>Admin Panel</h2>
+        <div class="card">
+            <h4>Global Notice</h4>
+            <textarea id="newNotice"></textarea>
+            <button class="btn-gold" onclick="setNotice()">Update Notice</button>
+        </div>
+        <div id="adminData" class="card"></div>
+        <button class="btn-main" onclick="show('home')">Exit</button>
+    </div>
+</div>
+
+<footer>
+    <a href="https://wa.me/251970253267" class="btn-whatsapp">Join WhatsApp Group</a>
+    <p>khalidabaraya79@gmail.com | 0970253267</p>
+    <p onclick="openAdmin()" style="opacity:0.1; font-size:10px;">Admin Login</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
